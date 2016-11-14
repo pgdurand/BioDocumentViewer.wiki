@@ -24,7 +24,7 @@ Now, all these entities are Java interfaces you have to implement to setup a new
 
 ##Real services
 
-To understand how to implement such services, you can have a look at the services already available in BDV:
+To understand how to implement such services, you can have a look at those already available in BDV:
 
 * [NCBI Service](https://github.com/pgdurand/BioDocumentViewer/tree/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi): provide access to the remote Entrez data banks;
 * [EBI Service](https://github.com/pgdurand/BioDocumentViewer/tree/master/src/bzh/plealog/bioinfo/docviewer/service/ebi): provide an access to the remote EBI-Eye data banks;
