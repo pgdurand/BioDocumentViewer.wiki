@@ -14,7 +14,7 @@ However, the software uses the Model-View-Controller (MVC) paradigm as well as a
 
 To achieve its business work, BioDocumentProvider (BDV) connects to these web services using what we call a [[BankProvider|https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/api/BankProvider.java]].
 
-In turn, a BankProvider defines the list of available bank(s) for that service. Each such bank is a [BankType](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/api/BankType.java). An this BankType is responsible for providing the MVC implementation:
+In turn, a BankProvider defines the list of available bank(s) for that service. Each such bank is a [BankType](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/api/BankType.java). And this BankType is responsible for providing the MVC implementation:
 
 * a [QueryModel](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/api/QueryModel.java): it defines the fields that are available for query from the remote server;
 * a [QueryEngine](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/api/QueryEngine.java): it defines the controller, i.e. the entity responsible for managing transactions with the remote server. This entity is cloasely associated to a [ServerConfiguration](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/api/ServerConfiguration.java);
