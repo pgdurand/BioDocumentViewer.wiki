@@ -47,10 +47,10 @@ To illustrate how to add a new BankProvider service, let's take the example of t
 Considering NCBI databanks access, one can use the [NCBI Entrez eUtils services](https://www.ncbi.nlm.nih.gov/books/NBK25499/). This is a URL-based API relying upon the use of several sevices among which:
 
 * [ESearch](https://www.ncbi.nlm.nih.gov/books/NBK25499/#chapter4.ESearch): to query NCBI given some terms such as sequence ID, gene names, publication date, organism, etc.
-* [ESummary](https://www.ncbi.nlm.nih.gov/books/NBK25499/#chapter4.ESummary): from ESearch, you get a set of sequence IDs you can use with ESummary for retrieve short descriptions of these sequences.
+* [ESummary](https://www.ncbi.nlm.nih.gov/books/NBK25499/#chapter4.ESummary): to retrieve short descriptions of these sequences given their IDs.
 * [EFetch](https://www.ncbi.nlm.nih.gov/books/NBK25499/#chapter4.EFetch): to query NCBI with a sequence ID and retrieve the full entry.
 
-Now, of course NCBI remote services will serve BDV with some data we have to deal with.
+NCBI remote services will serve BDV with some data we have to deal with.
 
 ###Step 2 - prepare data models
 
