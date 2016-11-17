@@ -40,4 +40,33 @@ Those three services are contained in an appropriate package, as follows:
 
 ##How to create a new service?
 
-Article to come: how was created the Ensembl Service...
+To illustrate how to add a new BankProvider service, let's take the example of the NCBI one. Which is actually the one for which BDV was originally designed for.
+
+###Step 1 - analyze the remote API
+
+Considering NCBI databanks access, one can use the [NCBI Entrez eUtils services](https://www.ncbi.nlm.nih.gov/books/NBK25499/). This is a URL-based API relying upon the use of several sevices among which:
+
+* [ESearch](https://www.ncbi.nlm.nih.gov/books/NBK25499/#chapter4.ESearch): to query NCBI given some terms such as sequence ID, gene names, publication date, organism, etc.
+* [ESummary](https://www.ncbi.nlm.nih.gov/books/NBK25499/#chapter4.ESummary): from ESearch, you get a set of sequence IDs you can use with ESummary for retrieve short descriptions of these sequences.
+* [EFetch](https://www.ncbi.nlm.nih.gov/books/NBK25499/#chapter4.EFetch): to query NCBI with a sequence ID and retrieve the full entry.
+
+Now, of course NCBI remote services will serve BDV with some data we have to deal with.
+
+###Step 2 - prepare data models
+
+Playing with the three NCBI services above mentioned led us to the design of the data model ready to be used by BDV. This data model is made of concrete implementations of [Search](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/api/Search.java) and [Summary](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/api/Summary.java) interfaces. They are served by these two classes:
+
+* [EntrezSearchLoader](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi/model/EntrezSearchLoader.java): handles NCBI XML data served by ESearch service and creates BDV [Search](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/api/Search.java) instances
+* [EntrezSummaryLoader](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi/model/EntrezSummaryLoader.java): handles NCBI XML data served by ESummary service and creates BDV [Summary](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/api/Summary.java) instances
+
+During the preparation of these classes, we had to deal with official [NCBI DTDs](https://www.ncbi.nlm.nih.gov/dtd/): esearch.dtd and esummary-v1.dtd. They were used to automatically generate Java/XML binding classes using JAXB framework, part of the official Oracle's Java SDK. DTDs are located [here](https://github.com/pgdurand/BioDocumentViewer/tree/master/schema) and generated classes are in packages [bzh.plealog.bioinfo.docviewer.service.ncbi.model.esearch](https://github.com/pgdurand/BioDocumentViewer/tree/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi/model/esearch) and [bzh.plealog.bioinfo.docviewer.service.ncbi.model.esummary](https://github.com/pgdurand/BioDocumentViewer/tree/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi/model/esummary).
+
+###Step 3 - setup the query engine
+
+The QueryEngine is the component used by BDV to handle connections to the remote service. Here, we target NCBI, so we setup these classes:
+
+* [EntrezServerConfiguration](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi/io/EntrezServerConfiguration.java): contains the URL templates to use by BDV to query NCBI services;
+* [EntrezQueryEngine](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi/io/EntrezQueryEngine.java): contains the controller enabling BDV to connect to NCBI.
+
+
+ 
