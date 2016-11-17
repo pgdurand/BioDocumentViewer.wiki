@@ -70,18 +70,18 @@ The QueryEngine is the component used by BDV to handle connections to the remote
 
 ###Step 4 - setup the query model
 
-As you way have seen when using BDV, it provides a graphical query editor. More precisely, you have to know that this editor directly derivates from [BLAST Filter Tool](https://github.com/pgdurand/Bioinformatics-Filter-UI). It is used to filter out BLAST results using a set of user-defined contraints called... a filter. 
+As you may have seen when using BDV, it provides a graphical query editor. More precisely, you have to know that this editor directly derivates from [BLAST Filter Tool](https://github.com/pgdurand/Bioinformatics-Filter-UI). It is used to filter out BLAST results using a set of contraints called... a filter. 
 
 In the context of BDV, we made a particular use of BLAST Filter Tool: we just wanted to reuse the graphical filter tool, not the filtering engine. For that purpose, we had to setup a [BFilter](https://github.com/pgdurand/Bioinformatics-Filter-Engine/blob/master/src/bzh/plealog/bioinfo/api/filter/BFilter.java)-based data model and a concrete implementation of [QueryModel](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/api/QueryModel.java) interface.
 
-Considering NCBI, we actually designed a specific query data model to target each specific databank, e.g. nucleotides, proteins, structures, etc. The root data model is:
+Considering NCBI, we actually designed a specific query data model to target each specific databank we wanted to query, e.g. nucleotides, proteins, structures, etc. The root data model is:
 
 * [EntrezQueryModel](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi/model/query/EntrezQueryModel.java)
 
-This class is associated to several other ones that serve the business of:
+and it is associated to several other ones that serve the business of:
 
 * setting up a filter data model for each NCBI databank we want to use with BDV; e.g. [ProteinQueryModel](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi/model/query/ProteinQueryModel.java);
-* converting an NCBI Entrez query into a BFilter instance; see [EntrezQueryExpressionBuilder](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi/model/query/EntrezQueryExpressionBuilder.java) for instance.
+* converting an NCBI Entrez query into a BFilter instance; e.g. [EntrezQueryExpressionBuilder](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi/model/query/EntrezQueryExpressionBuilder.java).
 
 ###Step 5 - setup the list of banks
 
