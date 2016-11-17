@@ -40,7 +40,7 @@ Those three services are contained in an appropriate package, as follows:
 
 ##How to create a new service?
 
-To illustrate how to add a new BankProvider service, let's take the example of the NCBI one. Which is actually the one for which BDV was originally designed for.
+To illustrate how to add a new BankProvider service, let's take the example of the NCBI one; it is actually the one for which BDV was originally designed for.
 
 ###Step 1 - analyze the remote API
 
