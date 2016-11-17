@@ -83,3 +83,8 @@ This class is associated to several other ones that serve the business of:
 * setting up a filter data model for each NCBI databank we want to use with BDV; e.g. [ProteinQueryModel](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi/model/query/ProteinQueryModel.java);
 * converting an NCBI Entrez query into a BFilter instance; see [EntrezQueryExpressionBuilder](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi/model/query/EntrezQueryExpressionBuilder.java) for instance.
 
+###Step 5 - setup the list of banks
+
+To provide list of banks available for query for a particular service, we have to implement [BankType](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/api/BankType.java) interface.
+
+Considering NCBI service, we setup: [EntrezBank](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi/EntrezBank.java).
