@@ -74,7 +74,7 @@ As you way have seen when using BDV, it provides a graphical query editor. More 
 
 In the context of BDV, we made a particular use of BLAST Filter Tool: we just wanted to reuse the graphical filter tool, not the filtering engine. For that purpose, we had to setup a [BFilter](https://github.com/pgdurand/Bioinformatics-Filter-Engine/blob/master/src/bzh/plealog/bioinfo/api/filter/BFilter.java)-based data model and a concrete implementation of [QueryModel](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/api/QueryModel.java) interface.
 
-Considering NCBI, we actually designed a specific query data model to target each specific databank, e.g. nucleotides, proteines, structures, etc. The root data model is:
+Considering NCBI, we actually designed a specific query data model to target each specific databank, e.g. nucleotides, proteins, structures, etc. The root data model is:
 
 * [EntrezQueryModel](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi/model/query/EntrezQueryModel.java)
 
