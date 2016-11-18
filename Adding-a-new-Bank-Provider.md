@@ -70,7 +70,7 @@ The QueryEngine is the component used by BDV to handle connections to the remote
 
 ###Step 4 - setup the query model
 
-As you may have seen when using BDV, it provides a graphical query editor. More precisely, you have to know that this editor directly derivates from [BLAST Filter Tool](https://github.com/pgdurand/Bioinformatics-Filter-UI). It is used to filter out BLAST results using a set of contraints called... a filter. 
+As you may have seen when using BDV, it provides a graphical query editor. More precisely, you have to know that this editor directly derivates from [BLAST Filter Tool](https://github.com/pgdurand/BLAST-Filter-Tool). It is used to filter out BLAST results using a set of contraints called a filter. 
 
 In the context of BDV, we made a particular use of BLAST Filter Tool: we just wanted to reuse the graphical filter tool, not the filtering engine. For that purpose, we had to setup a [BFilter](https://github.com/pgdurand/Bioinformatics-Filter-Engine/blob/master/src/bzh/plealog/bioinfo/api/filter/BFilter.java)-based data model and a concrete implementation of [QueryModel](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/api/QueryModel.java) interface.
 
@@ -88,3 +88,9 @@ and it is associated to several other ones that serve the business of:
 To provide list of banks available for query for a particular service, we have to implement [BankType](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/api/BankType.java) interface.
 
 Considering NCBI service, we setup: [EntrezBank](https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi/EntrezBank.java).
+
+###In short...
+
+All in all, the entire NCBI service is contained in package [src.bzh.plealog.bioinfo.docviewer.service.ncbi](https://github.com/pgdurand/BioDocumentViewer/tree/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi), and EBI and Ensembl services (contained in their respective packages) exactly follow the same design as NCBI one.
+
+So, follow these principles to implement your own bank service provider.
