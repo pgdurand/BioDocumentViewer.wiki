@@ -28,7 +28,7 @@ To understand how to implement such services, you can have a look at those alrea
 
 BDV was originally designed to handle [NCBI Entrez databanks system](https://www.ncbi.nlm.nih.gov/books/NBK3837/) (NCBI, Bethesda, USA) and more precisely to query, retrieve and display sequence information out of nucleotide and protein banks.
 
-Then, it was augmented yo use [EBI-Search databanks system](https://www.ebi.ac.uk/ebisearch/) (EBI, Hinxton, UK), again to deal with sequence information.
+Then, it was augmented to use [EBI-Search databanks system](https://www.ebi.ac.uk/ebisearch/) (EBI, Hinxton, UK), again to deal with sequence information.
 
 Finally, more recently I have added an [Ensembl Service](http://www.ensembl.org/info/docs/api/variation/index.html) to deal with a different type of data: variations. A way to show that BDV is opened to manage different data flavours related to sequences.
 
