@@ -6,7 +6,7 @@ This document is intended fo the following audience: _developers_.
 
 ## Introduction
 
-BioDocumentProvider was originally designed to query and get sequence information from public web services: [NCBI Entrez eUtils services](https://www.ncbi.nlm.nih.gov/books/NBK25499/) (NCBI, Bethesda, USA) and [EB-eye Search services](https://www.ebi.ac.uk/ebisearch/) (EBI, Hinxton, UK).
+BioDocumentProvider was originally designed to query and get sequence information from public web services: [NCBI Entrez eUtils service](https://www.ncbi.nlm.nih.gov/books/NBK25499/) (NCBI, Bethesda, USA) and [EB-eye Search service](https://www.ebi.ac.uk/ebisearch/) (EBI, Hinxton, UK).
 
 However, the software uses the Model-View-Controller (MVC) paradigm as well as a simple plugin architecture to enable the addition of new services, even ones that do not serve sequence data. 
 
@@ -44,9 +44,9 @@ To illustrate how to add a new BankProvider service, let's take the example of t
 
 ###Step 1 - analyze the remote API
 
-Considering NCBI databanks access, one can use the [NCBI Entrez eUtils services](https://www.ncbi.nlm.nih.gov/books/NBK25499/). This is a URL-based API relying upon the use of several sevices among which:
+Considering NCBI databanks access, one can use the [NCBI Entrez eUtils service](https://www.ncbi.nlm.nih.gov/books/NBK25499/). This is a URL-based API relying upon the use of several sevices among which:
 
-* [ESearch](https://www.ncbi.nlm.nih.gov/books/NBK25499/#chapter4.ESearch): to query NCBI given some terms such as sequence ID, gene names, publication date, organism, etc.
+* [ESearch](https://www.ncbi.nlm.nih.gov/books/NBK25499/#chapter4.ESearch): to query NCBI given some terms such as sequence ID, gene name, publication date, organism, etc.
 * [ESummary](https://www.ncbi.nlm.nih.gov/books/NBK25499/#chapter4.ESummary): to retrieve short descriptions of these sequences given their IDs.
 * [EFetch](https://www.ncbi.nlm.nih.gov/books/NBK25499/#chapter4.EFetch): to query NCBI with a sequence ID and retrieve the full entry.
 
