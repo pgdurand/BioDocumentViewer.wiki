@@ -32,7 +32,7 @@ Then, it was augmented to use [EBI-Search databanks system](https://www.ebi.ac.u
 
 Finally, more recently I have added an [Ensembl Service](http://www.ensembl.org/info/docs/api/variation/index.html) to deal with a different type of data: variations. A way to show that BDV is opened to manage different data flavours related to sequences.
 
-Those three services are contained in an appropriate package, as follows: 
+Those three services are contained in appropriate packages, as follows: 
 
 * [NCBI Service](https://github.com/pgdurand/BioDocumentViewer/tree/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi)
 * [EBI Service](https://github.com/pgdurand/BioDocumentViewer/tree/master/src/bzh/plealog/bioinfo/docviewer/service/ebi)
