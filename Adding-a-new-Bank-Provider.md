@@ -91,6 +91,36 @@ Considering NCBI service, we setup: [EntrezBank](https://github.com/pgdurand/Bio
 
 ###In short...
 
-All in all, the entire NCBI service is contained in package [src.bzh.plealog.bioinfo.docviewer.service.ncbi](https://github.com/pgdurand/BioDocumentViewer/tree/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi), and EBI and Ensembl services (contained in their respective packages) exactly follow the same design as NCBI one.
+All in all, the entire NCBI service is contained in package [src.bzh.plealog.bioinfo.docviewer.service.ncbi](https://github.com/pgdurand/BioDocumentViewer/tree/master/src/bzh/plealog/bioinfo/docviewer/service/ncbi).
 
-So, follow these principles to implement your own bank service provider.
+[EBI](https://github.com/pgdurand/BioDocumentViewer/tree/master/src/bzh/plealog/bioinfo/docviewer/service/ebi) and [Ensembl(https://github.com/pgdurand/BioDocumentViewer/tree/master/src/bzh/plealog/bioinfo/docviewer/service/ensembl) services (contained in their respective packages) exactly follow the same design as NCBI one. So, follow these principles to implement your own bank service provider.
+
+##Using a plugin
+
+You can setup your own [[BankProvider|https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/api/BankProvider.java]] as an external JAR, as follows. Among others, this will enable you to maintain your code outside the BDV project.
+
+###Step 1 - create your BankProvider
+
+From the BDV project, make the BDV JAR:
+
+    ant makejar
+
+Then copy that JAR, as well as BDV dependencies, to your own project and design the Java code of your own BankProvider.
+
+###Step 2 - package your code
+
+While packaging your code within a JAR file, add the following attribute in your manifest:
+
+    doc-viewer-bank-provider=com.foo.bar.MyBankProvider
+
+Where "com.foo.bar.MyBankProvider" is your implementation of a [[BankProvider|https://github.com/pgdurand/BioDocumentViewer/blob/master/src/bzh/plealog/bioinfo/docviewer/api/BankProvider.java]]. You can also set a comma separated list of class names if you have designed several BankProviders.
+
+###Step 3 - install your plugin
+
+Finally, simply copy your JAR file next to the BDV application; setup "classpath" accordingly.
+
+Start BDV with argument:
+
+    -DV_PROVIDER=your-provider-name
+
+Your plugin will be automatically loaded and BDV will display your service.
