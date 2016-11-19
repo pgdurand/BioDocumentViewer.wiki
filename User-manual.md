@@ -1,3 +1,11 @@
+### Introduction
+
+BioDocumentViewer, or BDV for short, is a software enabling to query, browse, fetch and retrieve sequences and 3D structures from NCBI and EBI public servers.
+
+The software comes with ready-to-use services. However, you can also add your own retrieval services, as explained [here](https://github.com/pgdurand/BioDocumentViewer/wiki/Adding-a-new-Bank-Provider). 
+
+This document details how to use the standard BDV edition.
+
 ###Start the graphical interface
 
 After retrieving an official release of the BioDocumentViewer (BDV) software (see [here](https://github.com/pgdurand/BioDocumentViewer/releases)), you can start it quite easily from a Terminal (Linux, Mac OSX and Windows):
