@@ -1,5 +1,3 @@
-**Documentation in progress...**
-
 ## DevDoc
 
 This document is intended fo the following audience: _developers_.
